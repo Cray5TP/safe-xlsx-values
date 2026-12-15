@@ -1,0 +1,517 @@
+{
+ "date": "2026-12-16",
+ "python": "3.12.8",
+ "openpyxl": "3.1.5",
+ "os": "Windows-11-10.0.26300-SP0",
+ "guard": {
+  "mem_cap_mb": 1500,
+  "timeout_s": 60
+ },
+ "baseline_mb": 41.4,
+ "files": {
+  "clean_100_rows.xlsx": {
+   "kind": "clean",
+   "bytes": 6600,
+   "safe": {
+    "status": "accepted",
+    "detail": "100 rows",
+    "seconds": 0.021,
+    "peak_mb": 46.6,
+    "extra_mb": 5.2
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "101 rows",
+    "seconds": 0.02,
+    "peak_mb": 42.2,
+    "extra_mb": 0.8
+   }
+  },
+  "clean_5000_rows.xlsx": {
+   "kind": "clean",
+   "bytes": 91371,
+   "safe": {
+    "status": "accepted",
+    "detail": "5000 rows",
+    "seconds": 0.324,
+    "peak_mb": 46.6,
+    "extra_mb": 5.2
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "5001 rows",
+    "seconds": 0.278,
+    "peak_mb": 49.8,
+    "extra_mb": 8.4
+   }
+  },
+  "clean_at_caps_5000x50.xlsx": {
+   "kind": "clean",
+   "bytes": 31591,
+   "safe": {
+    "status": "accepted",
+    "detail": "4999 rows",
+    "seconds": 2.403,
+    "peak_mb": 57.3,
+    "extra_mb": 15.9
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "5000 rows",
+    "seconds": 3.205,
+    "peak_mb": 135.6,
+    "extra_mb": 94.2
+   }
+  },
+  "zip_bomb_60mb_sheet.xlsx": {
+   "kind": "hostile",
+   "bytes": 187757,
+   "safe": {
+    "status": "rejected",
+    "detail": "zip_bomb",
+    "seconds": 0.011,
+    "peak_mb": 46.4,
+    "extra_mb": 5.0
+   },
+   "naive": {
+    "status": "error",
+    "detail": "ValueError",
+    "seconds": 50.73,
+    "peak_mb": 1031.1,
+    "extra_mb": 989.7
+   }
+  },
+  "bomb_45mb_tall.xlsx": {
+   "kind": "hostile",
+   "bytes": 141993,
+   "safe": {
+    "status": "rejected",
+    "detail": "xml_too_big",
+    "seconds": 0.009,
+    "peak_mb": 46.4,
+    "extra_mb": 5.0
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "890300 rows",
+    "seconds": 34.103,
+    "peak_mb": 813.7,
+    "extra_mb": 772.3
+   }
+  },
+  "bomb_45mb_wide_row.xlsx": {
+   "kind": "hostile",
+   "bytes": 119126,
+   "safe": {
+    "status": "rejected",
+    "detail": "xml_too_big",
+    "seconds": 0.014,
+    "peak_mb": 46.5,
+    "extra_mb": 5.1
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "1 rows",
+    "seconds": 37.099,
+    "peak_mb": 1455.6,
+    "extra_mb": 1414.2
+   }
+  },
+  "bomb_15mb_tall.xlsx": {
+   "kind": "hostile",
+   "bytes": 50440,
+   "safe": {
+    "status": "rejected",
+    "detail": "too_many_cells",
+    "seconds": 0.378,
+    "peak_mb": 71.5,
+    "extra_mb": 30.1
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "296766 rows",
+    "seconds": 11.216,
+    "peak_mb": 293.4,
+    "extra_mb": 252.0
+   }
+  },
+  "bomb_15mb_wide_row.xlsx": {
+   "kind": "hostile",
+   "bytes": 42813,
+   "safe": {
+    "status": "rejected",
+    "detail": "too_many_cells",
+    "seconds": 0.793,
+    "peak_mb": 71.7,
+    "extra_mb": 30.3
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "1 rows",
+    "seconds": 9.896,
+    "peak_mb": 517.1,
+    "extra_mb": 475.7
+   }
+  },
+  "oversize_file_6mb.xlsx": {
+   "kind": "hostile",
+   "bytes": 6300080,
+   "safe": {
+    "status": "rejected",
+    "detail": "too_big",
+    "seconds": 0.022,
+    "peak_mb": 46.5,
+    "extra_mb": 5.1
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "101 rows",
+    "seconds": 0.018,
+    "peak_mb": 42.2,
+    "extra_mb": 0.8
+   }
+  },
+  "many_members_3000.xlsx": {
+   "kind": "hostile",
+   "bytes": 319380,
+   "safe": {
+    "status": "rejected",
+    "detail": "too_many_members",
+    "seconds": 0.04,
+    "peak_mb": 46.5,
+    "extra_mb": 5.1
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "101 rows",
+    "seconds": 0.025,
+    "peak_mb": 44.0,
+    "extra_mb": 2.6
+   }
+  },
+  "too_many_rows_20000.xlsx": {
+   "kind": "hostile",
+   "bytes": 349410,
+   "safe": {
+    "status": "rejected",
+    "detail": "too_many_rows",
+    "seconds": 0.413,
+    "peak_mb": 48.6,
+    "extra_mb": 7.2
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "20001 rows",
+    "seconds": 1.174,
+    "peak_mb": 70.2,
+    "extra_mb": 28.8
+   }
+  },
+  "macro_vbaProject.xlsm": {
+   "kind": "hostile",
+   "bytes": 6719,
+   "safe": {
+    "status": "rejected",
+    "detail": "macros",
+    "seconds": 0.068,
+    "peak_mb": 46.6,
+    "extra_mb": 5.2
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "101 rows",
+    "seconds": 0.016,
+    "peak_mb": 42.2,
+    "extra_mb": 0.8
+   }
+  },
+  "shared_strings_one_40mb.xlsx": {
+   "kind": "hostile",
+   "bytes": 45677,
+   "safe": {
+    "status": "rejected",
+    "detail": "xml_too_big",
+    "seconds": 0.016,
+    "peak_mb": 46.5,
+    "extra_mb": 5.1
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "2 rows",
+    "seconds": 0.404,
+    "peak_mb": 123.3,
+    "extra_mb": 81.9
+   }
+  },
+  "shared_strings_40mb_tiny_entries.xlsx": {
+   "kind": "hostile",
+   "bytes": 113011,
+   "safe": {
+    "status": "rejected",
+    "detail": "xml_too_big",
+    "seconds": 0.014,
+    "peak_mb": 46.7,
+    "extra_mb": 5.3
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "2 rows",
+    "seconds": 25.728,
+    "peak_mb": 288.9,
+    "extra_mb": 247.5
+   }
+  },
+  "shared_strings_one_15mb.xlsx": {
+   "kind": "hostile",
+   "bytes": 20201,
+   "safe": {
+    "status": "accepted",
+    "detail": "1 rows",
+    "seconds": 0.121,
+    "peak_mb": 72.3,
+    "extra_mb": 30.9
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "2 rows",
+    "seconds": 0.072,
+    "peak_mb": 72.1,
+    "extra_mb": 30.7
+   }
+  },
+  "shared_strings_15mb_tiny_entries.xlsx": {
+   "kind": "hostile",
+   "bytes": 45443,
+   "safe": {
+    "status": "rejected",
+    "detail": "too_many_strings",
+    "seconds": 0.422,
+    "peak_mb": 73.6,
+    "extra_mb": 32.2
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "2 rows",
+    "seconds": 10.083,
+    "peak_mb": 138.4,
+    "extra_mb": 97.0
+   }
+  },
+  "external_link_unc.xlsx": {
+   "kind": "harmless",
+   "bytes": 7241,
+   "safe": {
+    "status": "accepted",
+    "detail": "100 rows",
+    "seconds": 0.019,
+    "peak_mb": 46.4,
+    "extra_mb": 5.0
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "101 rows",
+    "seconds": 0.015,
+    "peak_mb": 42.2,
+    "extra_mb": 0.8
+   }
+  },
+  "formula_only_cells.xlsx": {
+   "kind": "harmless",
+   "bytes": 6606,
+   "safe": {
+    "status": "accepted",
+    "detail": "100 rows",
+    "seconds": 0.022,
+    "peak_mb": 46.6,
+    "extra_mb": 5.2
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "101 rows",
+    "seconds": 0.013,
+    "peak_mb": 42.2,
+    "extra_mb": 0.8
+   }
+  },
+  "xml_billion_laughs_sheet.xlsx": {
+   "kind": "hostile",
+   "bytes": 4740,
+   "safe": {
+    "status": "rejected",
+    "detail": "xml_entities",
+    "seconds": 0.01,
+    "peak_mb": 46.4,
+    "extra_mb": 5.0
+   },
+   "naive": {
+    "status": "error",
+    "detail": "ValueError",
+    "seconds": 0.046,
+    "peak_mb": 41.8,
+    "extra_mb": 0.4
+   }
+  },
+  "xml_external_entity_file.xlsx": {
+   "kind": "hostile",
+   "bytes": 4703,
+   "safe": {
+    "status": "rejected",
+    "detail": "xml_entities",
+    "seconds": 0.011,
+    "peak_mb": 46.5,
+    "extra_mb": 5.1
+   },
+   "naive": {
+    "status": "error",
+    "detail": "ValueError",
+    "seconds": 0.005,
+    "peak_mb": 41.8,
+    "extra_mb": 0.4
+   }
+  },
+  "path_traversal_dotdot.xlsx": {
+   "kind": "hostile",
+   "bytes": 6707,
+   "safe": {
+    "status": "rejected",
+    "detail": "bad_path",
+    "seconds": 0.013,
+    "peak_mb": 46.6,
+    "extra_mb": 5.2
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "101 rows",
+    "seconds": 0.018,
+    "peak_mb": 42.0,
+    "extra_mb": 0.6
+   }
+  },
+  "path_traversal_absolute.xlsx": {
+   "kind": "hostile",
+   "bytes": 6705,
+   "safe": {
+    "status": "rejected",
+    "detail": "bad_path",
+    "seconds": 0.01,
+    "peak_mb": 46.5,
+    "extra_mb": 5.1
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "101 rows",
+    "seconds": 0.015,
+    "peak_mb": 42.2,
+    "extra_mb": 0.8
+   }
+  },
+  "path_traversal_drive.xlsx": {
+   "kind": "hostile",
+   "bytes": 6701,
+   "safe": {
+    "status": "rejected",
+    "detail": "bad_path",
+    "seconds": 0.015,
+    "peak_mb": 46.4,
+    "extra_mb": 5.0
+   },
+   "naive": {
+    "status": "accepted",
+    "detail": "101 rows",
+    "seconds": 0.011,
+    "peak_mb": 42.1,
+    "extra_mb": 0.7
+   }
+  },
+  "malformed_truncated.xlsx": {
+   "kind": "hostile",
+   "bytes": 3300,
+   "safe": {
+    "status": "rejected",
+    "detail": "bad_zip",
+    "seconds": 0.01,
+    "peak_mb": 46.5,
+    "extra_mb": 5.1
+   },
+   "naive": {
+    "status": "error",
+    "detail": "BadZipFile",
+    "seconds": 0.001,
+    "peak_mb": 41.6,
+    "extra_mb": 0.2
+   }
+  },
+  "malformed_pk_garbage.xlsx": {
+   "kind": "hostile",
+   "bytes": 2004,
+   "safe": {
+    "status": "rejected",
+    "detail": "bad_zip",
+    "seconds": 0.012,
+    "peak_mb": 46.5,
+    "extra_mb": 5.1
+   },
+   "naive": {
+    "status": "error",
+    "detail": "BadZipFile",
+    "seconds": 0.0,
+    "peak_mb": 41.4,
+    "extra_mb": 0.0
+   }
+  },
+  "empty_file.xlsx": {
+   "kind": "hostile",
+   "bytes": 0,
+   "safe": {
+    "status": "rejected",
+    "detail": "not_xlsx",
+    "seconds": 0.001,
+    "peak_mb": 46.4,
+    "extra_mb": 5.0
+   },
+   "naive": {
+    "status": "error",
+    "detail": "BadZipFile",
+    "seconds": 0.0,
+    "peak_mb": 41.6,
+    "extra_mb": 0.2
+   }
+  },
+  "csv_renamed.xlsx": {
+   "kind": "hostile",
+   "bytes": 8,
+   "safe": {
+    "status": "rejected",
+    "detail": "not_xlsx",
+    "seconds": 0.006,
+    "peak_mb": 46.4,
+    "extra_mb": 5.0
+   },
+   "naive": {
+    "status": "error",
+    "detail": "BadZipFile",
+    "seconds": 0.0,
+    "peak_mb": 41.5,
+    "extra_mb": 0.1
+   }
+  },
+  "zip_not_a_workbook.xlsx": {
+   "kind": "hostile",
+   "bytes": 6190,
+   "safe": {
+    "status": "rejected",
+    "detail": "not_xlsx",
+    "seconds": 0.016,
+    "peak_mb": 46.6,
+    "extra_mb": 5.2
+   },
+   "naive": {
+    "status": "error",
+    "detail": "KeyError",
+    "seconds": 0.005,
+    "peak_mb": 41.6,
+    "extra_mb": 0.2
+   }
+  }
+ }
+}

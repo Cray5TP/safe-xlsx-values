@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script><style>.frame{width:800px;height:450px;padding:26px 30px}h2{font:700 20px Inter;letter-spacing:-.02em;margin:6px 0 22px}
+.row{margin-bottom:26px}.lbl{font:500 14px 'JetBrains Mono';margin-bottom:8px}.seg{display:flex;height:34px;border-radius:6px;overflow:hidden}.seg div{display:flex;align-items:center;justify-content:center;font:700 14px 'JetBrains Mono';color:#0b0c0e}
+.lg{display:flex;gap:18px;font:500 12px 'JetBrains Mono';color:var(--text-secondary);margin-top:4px;flex-wrap:wrap}
+.note{position:absolute;left:30px;right:30px;bottom:18px;font:400 12px/1.5 'JetBrains Mono';color:var(--text-tertiary)}</style></head><body><div class="frame">
+<div class="eyebrow">Fig. 3 · MEASURED</div><h2 id="h"></h2><div id="r"></div><div class="lg"><span><span class="dot" style="background:var(--haiku)"></span> refused cleanly</span><span><span class="dot" style="background:var(--fable)"></span> Python exception (no policy)</span><span><span class="dot" style="background:var(--sonnet)"></span> loaded the hostile file</span></div><div class="note" id="nt"></div></div><script>
+const S=DATA.S,n=S.hostile;
+h.textContent=`What happens to the ${n} hostile files`;
+const seg=(a,c)=>a?`<div style="width:${a/n*100}%;background:var(--${c})">${a}</div>`:'';
+r.innerHTML=`<div class="row"><div class="lbl">safe-xlsx-values</div><div class="seg">${seg(S.safe_rejected,'haiku')}${seg(S.safe_accepted,'sonnet')}</div></div>
+<div class="row"><div class="lbl">plain openpyxl.load_workbook()</div><div class="seg">${seg(S.naive_error,'fable')}${seg(S.naive_accepted,'sonnet')}</div></div>`;
+nt.textContent=`Plain loader's 8 exceptions: 5 broken or non-workbook files, 2 XML-entity files (defusedxml is installed here) and the 60 MB bomb, which failed only after ${DATA.R.files['zip_bomb_60mb_sheet.xlsx'].naive.seconds.toFixed(0)} s and ${(DATA.R.files['zip_bomb_60mb_sheet.xlsx'].naive.extra_mb/1000).toFixed(1)} GB. ${DATA.R.date}.`;
+</script></body></html>

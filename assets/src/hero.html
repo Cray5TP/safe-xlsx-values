@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:52px;align-items:center}
+h1{font:800 56px/1.05 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 20px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.stat{padding:34px 36px 30px;position:relative}
+.stat .big{font:700 80px/1 'JetBrains Mono';letter-spacing:-.05em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter}
+.bars{margin-top:24px;display:grid;gap:10px}
+.bar{height:14px;border-radius:4px;min-width:3px}
+.row{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:5px}
+.row b{color:var(--text-primary);font-weight:500}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:14px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">safe-xlsx-values · one dependency: openpyxl</div>
+  <h1>Read the <em>values</em> of an untrusted .xlsx. Nothing else.</h1>
+  <p class="sub">No formulas evaluated. Macros, zip bombs, entity tricks, path tricks and oversize files are refused before the parser sees them.</p>
+  <div class="chips"><span class="chip"><span class="dot" style="background:var(--haiku)"></span>cached values <small>read</small></span>
+  <span class="chip"><span class="dot" style="background:var(--haiku)"></span>read-only, no links <small>on</small></span>
+  <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>macros · bombs · XXE <small>refused</small></span></div>
+</div>
+<div class="card stat"><span class="badge">MEASURED</span>
+  <div class="eyebrow" id="e"></div><div class="big" id="b"></div><div class="lbl">hostile files refused</div>
+  <div class="bars" id="bars"></div><div class="note" id="n"></div></div>
+</div>
+<script>
+const S=DATA.S;
+e.textContent=`${S.hostile} hostile + ${S.total-S.hostile} other files`;
+b.textContent=`${S.safe_rejected}/${S.hostile}`;
+const mx=Math.max(S.naive_worst_mb,S.safe_worst_mb);
+bars.innerHTML=`<div><div class="row"><span>ours, worst hostile peak</span><b>${S.safe_worst_mb.toFixed(0)} MB</b></div><div class="bar" style="background:var(--haiku);width:${S.safe_worst_mb/mx*100}%"></div></div>
+<div><div class="row"><span>plain, worst hostile peak</span><b>${S.naive_worst_mb.toFixed(0)} MB</b></div><div class="bar" style="background:var(--sonnet);width:${S.naive_worst_mb/mx*100}%"></div></div>`;
+n.innerHTML=`plain load_workbook() let ${S.naive_accepted} of ${S.hostile} through · slowest hostile verdict: ${S.naive_worst_s.toFixed(0)} s plain, ${S.safe_worst_s.toFixed(1)} s ours`;
+</script></body></html>

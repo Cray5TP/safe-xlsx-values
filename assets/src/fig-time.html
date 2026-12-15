@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script><style>.frame{width:800px;height:450px;padding:26px 30px}h2{font:700 20px Inter;letter-spacing:-.02em;margin:6px 0 12px}
+.r{display:grid;grid-template-columns:290px 1fr 90px;gap:10px;align-items:center;height:46px}.r .n{font:500 12px 'JetBrains Mono'}.r .v{font:600 12px 'JetBrains Mono';text-align:right;line-height:1.35}.b{height:13px;border-radius:3px;min-width:3px;margin:2px 0}
+.note{position:absolute;left:30px;right:30px;bottom:18px;font:400 12px/1.5 'JetBrains Mono';color:var(--text-tertiary)}</style></head><body><div class="frame">
+<div class="eyebrow">Fig. 2 · MEASURED</div><h2>Wall time until the answer, slowest 6 hostile files</h2><div id="r"></div><div class="note" id="nt"></div></div><script>
+const F=DATA.R.files,ks=DATA.S.by_time.slice(0,6),mx=Math.max(...ks.map(k=>F[k].naive.seconds));
+r.innerHTML=ks.map(k=>`<div class="r"><span class="n">${k.replace('.xlsx','')}</span><div><div class="b" style="width:${F[k].naive.seconds/mx*100}%;background:var(--sonnet)"></div><div class="b" style="width:${F[k].safe.seconds/mx*100}%;background:var(--haiku)"></div></div><span class="v"><span style="color:var(--sonnet)">${F[k].naive.seconds.toFixed(1)} s</span><br><span style="color:var(--haiku)">${F[k].safe.seconds.toFixed(2)} s</span></span></div>`).join('');
+nt.textContent='orange = plain load_workbook(), green = safe-xlsx-values; one run each (clean files: median of 5). '+DATA.R.date+'.';
+</script></body></html>

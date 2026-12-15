@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safe-xlsx-values"
+version = "0.1.0"
+description = "Read cached cell values from an untrusted .xlsx; refuse macros, zip bombs, entity tricks and oversize files."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["openpyxl>=3.1"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+bench = ["psutil", "pytest"]
+
+[project.scripts]
+safe-xlsx-values = "safe_xlsx_values.cli:main"
+
+[tool.setuptools]
+packages = ["safe_xlsx_values"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

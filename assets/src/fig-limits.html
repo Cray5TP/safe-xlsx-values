@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script><style>.frame{width:800px;height:450px;padding:26px 30px}h2{font:700 20px Inter;letter-spacing:-.02em;margin:6px 0 14px}
+.c{display:grid;grid-template-columns:30px 1fr;gap:10px;margin-bottom:11px;align-items:start}.c b{font:700 13px 'JetBrains Mono';color:var(--sonnet)}.c span{font:400 14px/1.4 Inter;color:var(--text-primary)}.c small{display:block;font:400 12px/1.4 'JetBrains Mono';color:var(--text-secondary);margin-top:2px}
+.note{position:absolute;left:30px;right:30px;bottom:18px;font:400 12px/1.5 'JetBrains Mono';color:var(--text-tertiary)}</style></head><body><div class="frame">
+<div class="eyebrow">Fig. 4 · MEASURED where numbers are shown</div><h2>What it does not do</h2><div id="r"></div><div class="note" id="nt"></div></div><script>
+const F=DATA.R.files,c=F['clean_at_caps_5000x50.xlsx'].safe,w=F['bomb_15mb_tall.xlsx'].safe,s=F['shared_strings_one_15mb.xlsx'].safe;
+const L=[["1","Still parses what it lets through",`slowest accepted file (5000 rows x 50 cells, at the caps): ${c.seconds.toFixed(1)} s, ${c.extra_mb.toFixed(0)} MB above idle`],
+["2","Cached values only",`a formula without a cached result comes back as an empty string, never computed`],
+["3","Text that starts with = + - @ is returned as text",`escape it yourself before writing CSV or Excel`],
+["4","No virus scan, no content judgement",`a clean-looking workbook can still hold false numbers`],
+["5","Caps are defaults I picked, not a standard",`raise Limits if your real files are bigger`],
+["6","Entity check is a blunt DOCTYPE ban",`Office never writes one, but a tool that does would be refused`]];
+r.innerHTML=L.map(([a,b,c])=>`<div class="c"><b>${a}</b><div><span>${b}</span><small>${c}</small></div></div>`).join('');
+nt.textContent='Measured on one Windows PC, Python '+DATA.R.python+', openpyxl '+DATA.R.openpyxl+'.';
+</script></body></html>
