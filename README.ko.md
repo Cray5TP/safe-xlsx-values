@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="신뢰할 수 없는 .xlsx에서 값만 읽어요. 위험 파일 23개 중 22개 거부, 실측." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="신뢰할 수 없는 .xlsx에서 값만 읽어요. 위험 파일 23개 중 22개 거부, 실측." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -22,7 +22,7 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="파일별 판정, 최대 메모리, 시간: safe-xlsx-values 대 그냥 openpyxl" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="파일별 판정, 최대 메모리, 시간: safe-xlsx-values 대 그냥 openpyxl" width="100%"></p>
 
 ## 🤔 왜 만들었나요
 
@@ -80,12 +80,12 @@ safe-xlsx-values big.xlsx --max-rows 20000 --max-mb 10
 
 <table align="center">
 <tr>
-<td align="center" width="50%"><img src="assets/fig-memory.png" alt="위험 파일 상위 6개의 최대 메모리"><br><sub><b>그림 1</b> 그냥 로더는 최대 1,414 MB, 이 패키지는 같은 파일에서 5~32 MB예요.</sub></td>
-<td align="center" width="50%"><img src="assets/fig-time.png" alt="위험 파일 상위 6개의 걸린 시간"><br><sub><b>그림 2</b> 60 MB 폭탄: 그냥 로더는 실패까지 51초, 여기는 0.01초예요.</sub></td>
+<td align="center" width="50%"><img src="assets/fig-memory.ko.png" alt="위험 파일 상위 6개의 최대 메모리"><br><sub><b>그림 1</b> 그냥 로더는 최대 1,414 MB, 이 패키지는 같은 파일에서 5~32 MB예요.</sub></td>
+<td align="center" width="50%"><img src="assets/fig-time.ko.png" alt="위험 파일 상위 6개의 걸린 시간"><br><sub><b>그림 2</b> 60 MB 폭탄: 그냥 로더는 실패까지 51초, 여기는 0.01초예요.</sub></td>
 </tr>
 <tr>
-<td align="center" width="50%"><img src="assets/fig-verdict.png" alt="결과 개수"><br><sub><b>그림 3</b> 22개 거부, 1개 통과. 그냥 로더는 15개 로드, 예외 8개예요.</sub></td>
-<td align="center" width="50%"><img src="assets/fig-limits.png" alt="하지 않는 일"><br><sub><b>그림 4</b> 한계를 숫자 옆에 적었어요.</sub></td>
+<td align="center" width="50%"><img src="assets/fig-verdict.ko.png" alt="결과 개수"><br><sub><b>그림 3</b> 22개 거부, 1개 통과. 그냥 로더는 15개 로드, 예외 8개예요.</sub></td>
+<td align="center" width="50%"><img src="assets/fig-limits.ko.png" alt="하지 않는 일"><br><sub><b>그림 4</b> 한계를 숫자 옆에 적었어요.</sub></td>
 </tr>
 </table>
 
