@@ -24,6 +24,34 @@
 
 <p align="center"><img src="assets/results.png" alt="Per file: verdict, peak memory and time, safe-xlsx-values vs plain openpyxl" width="100%"></p>
 
+## 🙋 New here?
+
+If your website or app lets people upload an Excel file, you are opening a file from a stranger. Some files are booby-trapped: a tiny file that unpacks into gigabytes and freezes your server (a "zip bomb"), a hidden macro, or tricky text inside that fools the reader. The usual way to read Excel files in Python just opens them without asking questions. `safe-xlsx-values` puts a gatekeeper in front: it checks the file's size and contents first, refuses anything suspicious with a clear reason, and otherwise returns only the plain values from the cells as text. It is for developers who accept spreadsheets from users. The headline "22 of 23 hostile files refused" means that in a test with 23 deliberately nasty files, the gatekeeper turned away 22, and the normal approach would have opened 15 of them, using up to 1.4 GB of memory.
+
+### 📖 Words used here
+
+- **.xlsx / spreadsheet**: the Excel file type. Inside, it is a zip folder full of small text files (XML).
+- **openpyxl**: a popular free Python library that reads and writes .xlsx files.
+- **Zip / zip bomb**: a zip is a compressed folder. A zip bomb is a tiny file that expands into a huge amount of data to overload your computer.
+- **XML part / member**: one of the small text files inside the zip folder.
+- **Macro / `vbaProject.bin`**: a small program stored inside an Excel file that can run by itself. This tool refuses files that contain one.
+- **Entity / DOCTYPE (`<!ENTITY`)**: a trick in XML text that can make a reader load huge amounts of data or read other files. The tool refuses any file that uses it.
+- **Path trick (`..`, leading `/`, drive letter)**: file names inside the zip that try to write or point outside the intended folder.
+- **Cached value**: the last result an Excel formula showed, saved in the file. The tool reads this and never runs the formula.
+- **Shared strings**: the common list where Excel stores the text of cells.
+- **External link / UNC path**: a link from the spreadsheet to another file or a network location. The tool notes it but never follows it.
+- **Header row / data rows / cap (limit)**: the first row with column names, the rows below, and the maximum the tool will accept.
+- **MiB / MB / KB**: units of size. MiB is about a million bytes.
+- **Peak memory / idle**: the most memory used while working, and what an empty program already uses.
+- **Process / worker / request thread**: a separate running program; a background helper; the part of your server that answers a visitor.
+- **Reason code / `Rejected` / exception**: a short fixed label for why a file was refused, the error type you catch in Python, and a Python error in general.
+- **CLI / exit code**: a program run by typing a command, and the small number it returns (0 ok, 1 refused, 2 file error).
+- **CSV / JSON**: two plain text formats for tables and data.
+- **CSV injection**: text starting with `=`, `+`, `-` or `@` can be run as a formula when opened in Excel, so you must escape it.
+- **defusedxml**: a safer XML reader that openpyxl uses if it is installed.
+- **Antivirus / sandbox**: virus scanning software; a locked-down box for running risky things. This tool is neither.
+- **pip / pytest**: Python's installer and its automatic test runner.
+
 ## 🤔 Why
 
 Anyone who lets users upload a spreadsheet ends up calling `openpyxl.load_workbook()` on a stranger's file. That call has no size policy: a 188 KB upload can declare 60 MB of XML and keep a process busy for 30 to 51 s and ~1 GB before it fails. And a file with a macro part or odd zip member names loads without a word. This package puts a small, explicit gate in front of openpyxl and returns plain strings.
@@ -92,6 +120,8 @@ Tests: `pip install ".[test]" && pytest` (24 tests, about 10 s, offline).
 How measured: `python analysis/bench.py` builds 28 files with code (3 clean, 2 harmless-by-design, 23 hostile), then loads each one in a fresh Python process with `safe_xlsx_values.read_values` and with `openpyxl.load_workbook(path)` plus reading every row. A parent process polls the child's memory and kills it past 1,500 MB or 60 s (no run hit either). Peak memory is the child's peak working set minus an idle interpreter with openpyxl imported (41 MB). Clean files: median of 5 runs; hostile files: one run. Other jobs were running on the PC, and the same bomb took 30, 33, 38 and 51 s with the plain loader in four runs, so read the seconds as rough; the memory numbers moved by under 1%. Windows 11, Python 3.12.8, openpyxl 3.1.5, 2026-12-16. Raw numbers: [analysis/results.json](analysis/results.json).
 
 The one hostile file that is accepted is a single 15 MB shared string (inside every cap): the values come back cut to 200 characters, 31 MB, 0.1 s. Two files that look hostile are accepted on purpose: an external link to a UNC path (never followed, values read normally) and formula cells without cached values (read as `""`). On clean files the cost is about the same as plain openpyxl (5000 rows x 3 columns: 0.32 s vs 0.28 s). A file exactly at the default caps (5000 rows x 50 cells) takes 2.4 s and 16 MB here.
+
+**How to read the numbers.** Hostile files refused: higher is better, and the one accepted file is explained below (it is within every limit, and its values are just cut to 200 characters). Peak memory above idle: lower is better; a few tens of MB is safe for a server, while 1.4 GB can crash a small one. Time to a verdict: lower is better; refusing a bomb in well under a second saves you from being stuck for 30 to 51 seconds. The seconds vary from run to run on a busy PC, so read them as rough. On clean files the cost is about the same as plain openpyxl, so the safety does not slow normal uploads.
 
 ## ⚙️ How it works
 
